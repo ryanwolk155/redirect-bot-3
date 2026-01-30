@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+
+<script>
+    window.FYCLOAK_CAMPAIGN_ID = 4104;  // ID da sua campanha
+    window.FYCLOAK_USER_ID = 518;      // Seu user ID
+</script>
+<script src="https://cdn.fycloak.com/scripts/advanced-fingerprint.js"></script>
+	
+
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acessar</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f5f5f5;
+      font-family: Arial, sans-serif;
+    }
+
+    a {
+      padding: 16px 28px;
+      background: #0088cc;
+      color: #fff;
+      text-decoration: none;
+      font-size: 18px;
+      border-radius: 8px;
+    }
+
+    a:active {
+      opacity: 0.8;
+    }
+  </style>
+</head>
+
+<body>
+
+  <a id="btnTelegram" href="https://apextry.com/go/conta5?utm_source=tiktok&utm_campaign=__CAMPAIGN_NAME__|__CAMPAIGN_ID__&utm_medium=__AID_NAME__|__AID__&utm_content=__CID_NAME__|__CID__&utm_term=__PLACEMENT__&utm_id=__CAMPAIGN_ID__">
+    👉 Entrar no Telegram
+  </a>
+
+  <script>
+    (function () {
+      const params = window.location.search;
+      if (!params) return;
+
+      const btn = document.getElementById('btnTelegram');
+      const baseUrl = btn.getAttribute('href');
+
+      // Evita duplicar ?
+      btn.href = baseUrl + (baseUrl.includes('?') ? '&' : '?') + params.substring(1);
+    })();
+  </script>
+
+</body>
+</html>
