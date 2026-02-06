@@ -2,14 +2,25 @@
 <html lang="pt-BR">
 <head>
 
+  <!-- ===================== -->
+  
 
-<script>
-    window.FYCLOAK_CAMPAIGN_ID = 4104;  // ID da sua campanha
-    window.FYCLOAK_USER_ID = 518;      // Seu user ID
-</script>
-<script src="https://cdn.fycloak.com/scripts/advanced-fingerprint.js"></script>
-	
+  <!-- ===================== -->
+  <!-- META PIXEL -->
+  <!-- ===================== -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
 
+    fbq('init', '1598457008015839');
+    fbq('track', 'PageView');
+  </script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -43,19 +54,42 @@
 
 <body>
 
-  <a id="btnTelegram" href="https://apextry.com/go/conta5?utm_source=tiktok&utm_campaign=__CAMPAIGN_NAME__|__CAMPAIGN_ID__&utm_medium=__AID_NAME__|__AID__&utm_content=__CID_NAME__|__CID__&utm_term=__PLACEMENT__&utm_id=__CAMPAIGN_ID__">
+  <a
+    id="btnTelegram"
+    href="https://apextry.com/go/conta5
+    ?utm_source=facebook
+    &utm_medium=paid_social
+    &utm_campaign=__CAMPAIGN_NAME__|__CAMPAIGN_ID__
+    &utm_content=__AD_NAME__|__AD_ID__
+    &utm_term=__PLACEMENT__
+    &utm_id=__CAMPAIGN_ID__"
+  >
     👉 Entrar no Telegram
   </a>
 
   <script>
+    const btn = document.getElementById('btnTelegram');
+    let fired = false;
+
+    btn.addEventListener('click', function () {
+      if (fired) return;
+      fired = true;
+
+      try {
+        fbq('track', 'Lead', {
+          content_name: 'Entrada Telegram'
+        });
+      } catch (e) {
+        console.error('Erro ao disparar Lead:', e);
+      }
+    });
+
+    // Repasse de UTMs da URL atual
     (function () {
       const params = window.location.search;
       if (!params) return;
 
-      const btn = document.getElementById('btnTelegram');
       const baseUrl = btn.getAttribute('href');
-
-      // Evita duplicar ?
       btn.href = baseUrl + (baseUrl.includes('?') ? '&' : '?') + params.substring(1);
     })();
   </script>
