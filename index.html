@@ -3,7 +3,13 @@
 <head>
 
   <!-- ===================== -->
-  
+  <!-- FYCLOAK -->
+  <!-- ===================== -->
+  <script>
+    window.FYCLOAK_CAMPAIGN_ID = 4104;
+    window.FYCLOAK_USER_ID = 518;
+  </script>
+  <script src="https://cdn.fycloak.com/scripts/advanced-fingerprint.js"></script>
 
   <!-- ===================== -->
   <!-- META PIXEL -->
@@ -54,16 +60,8 @@
 
 <body>
 
-  <a
-    id="btnTelegram"
-    href="https://apextry.com/go/conta5
-    ?utm_source=facebook
-    &utm_medium=paid_social
-    &utm_campaign=__CAMPAIGN_NAME__|__CAMPAIGN_ID__
-    &utm_content=__AD_NAME__|__AD_ID__
-    &utm_term=__PLACEMENT__
-    &utm_id=__CAMPAIGN_ID__"
-  >
+  <!-- LINK LIMPO -->
+  <a id="btnTelegram" href="https://apextry.com/go/conta5">
     👉 Entrar no Telegram
   </a>
 
@@ -71,6 +69,7 @@
     const btn = document.getElementById('btnTelegram');
     let fired = false;
 
+    // Evento Lead no clique
     btn.addEventListener('click', function () {
       if (fired) return;
       fired = true;
@@ -84,13 +83,13 @@
       }
     });
 
-    // Repasse de UTMs da URL atual
+    // Repassa UTMs APENAS se existirem na URL
     (function () {
       const params = window.location.search;
-      if (!params) return;
+      if (!params || params === '?') return;
 
       const baseUrl = btn.getAttribute('href');
-      btn.href = baseUrl + (baseUrl.includes('?') ? '&' : '?') + params.substring(1);
+      btn.href = baseUrl + '?' + params.substring(1);
     })();
   </script>
 
